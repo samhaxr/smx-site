@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 - Suleman Malik</title><meta name="robots" content="noindex">
+<link rel="icon" href="/profile.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#04101f;color:#dbeafe;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;display:grid;place-items:center;padding:20px;overflow:hidden}
+canvas{position:fixed;inset:0;opacity:.5}.card{position:relative;width:min(760px,100%);background:rgba(6,24,43,.92);border:1px solid #00d4ff;border-radius:18px;box-shadow:0 0 45px rgba(0,212,255,.25);overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:13px 16px;background:#081a30;border-bottom:1px solid #123a5c}.dot{width:12px;height:12px;border-radius:50%}.r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}.bar span{margin-left:8px;color:#8fb8d8;font-size:13px}
+.body{padding:30px}.prompt{color:#00e676}.path{color:#00d4ff}h1{font-size:clamp(54px,12vw,96px);margin:12px 0 4px;color:#fff;letter-spacing:2px}h1 b{color:#00d4ff}
+p{color:#a9c6de;line-height:1.7;font-family:system-ui,sans-serif}.out{min-height:74px;white-space:pre-wrap;color:#9be7ff}
+input{width:100%;background:#03101f;border:1px solid #17557f;border-radius:10px;color:#fff;padding:13px 14px;font:inherit;outline:none}input:focus{border-color:#00d4ff;box-shadow:0 0 0 3px rgba(0,212,255,.18)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}a{color:#04101f;background:#00d4ff;text-decoration:none;font-family:system-ui,sans-serif;font-weight:700;padding:11px 16px;border-radius:10px}a.ghost{background:transparent;color:#00d4ff;border:1px solid #00d4ff}
+.hint{font-size:13px;color:#6f93ad}
+</style></head><body><canvas id="c"></canvas>
+<main class="card"><div class="bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>SamHax@UK: ~/404</span></div>
+<div class="body">
+<div><span class="prompt">SamHax@UK:~$</span> open <span class="path" id="path"></span></div>
+<h1>4<b>0</b>4</h1>
+<p><strong style="color:#fff">Page not found.</strong> This route does not exist - or it moved. No weakness found here, just a dead end.</p>
+<div class="out" id="out">Type help and press Enter.</div>
+<input id="cmd" autocomplete="off" spellcheck="false" placeholder="SamHax@UK:~$ type a command..." aria-label="Terminal command">
+<div class="links"><a href="/">Home</a><a class="ghost" href="/#halloffame">Hall of Fame</a><a class="ghost" href="https://threatlark.com">Project ThreatLark</a></div>
+<p class="hint">Commands: help, whoami, home, hall, threatlark, clear</p>
+</div></main>
+<script>
+path.textContent=location.pathname;
+const out=document.getElementById('out'),cmd=document.getElementById('cmd');
+const replies={help:'help  whoami  home  hall  threatlark  clear',whoami:'Suleman Malik - Security Researcher | Public Speaker | Author\nBuilding AI agents to defend against AI attacks.',home:'Opening home...',hall:'Opening Hall of Fame...',threatlark:'Opening Project ThreatLark...'};
+cmd.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=cmd.value.trim().toLowerCase();cmd.value='';
+if(v==='clear'){out.textContent='';return}
+out.textContent='SamHax@UK:~$ '+v+'\n'+(replies[v]||'Command not found. Type help.');
+if(v==='home')setTimeout(()=>location.href='/',500);
+if(v==='hall')setTimeout(()=>location.href='/#halloffame',500);
+if(v==='threatlark')setTimeout(()=>location.href='https://threatlark.com',500);});
+cmd.focus();
+// light particle grid
+const x=c.getContext('2d');let w,h,pts=[];function size(){w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:70},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}size();addEventListener('resize',size);
+(function draw(){x.clearRect(0,0,w,h);x.fillStyle='#00d4ff';pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;x.globalAlpha=.55;x.fillRect(p.x,p.y,2,2)});requestAnimationFrame(draw)})();
+</script></body></html>
