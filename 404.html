@@ -20,15 +20,35 @@ input{width:100%;background:#03101f;border:1px solid #17557f;border-radius:10px;
 <div class="out" id="out">Type help and press Enter.</div>
 <input id="cmd" autocomplete="off" spellcheck="false" placeholder="SamHax@UK:~$ type a command..." aria-label="Terminal command">
 <div class="links"><a href="/">Home</a><a class="ghost" href="/#halloffame">Hall of Fame</a><a class="ghost" href="https://threatlark.com">Project ThreatLark</a></div>
-<p class="hint">Commands: help, whoami, home, hall, threatlark, clear</p>
+<p class="hint">Try: ls, echo hello, uname -a, ifconfig, cat about.txt, help</p>
 </div></main>
 <script>
 path.textContent=location.pathname;
 const out=document.getElementById('out'),cmd=document.getElementById('cmd');
-const replies={help:'help  whoami  home  hall  threatlark  clear',whoami:'Suleman Malik - Security Researcher | Public Speaker | Author\nBuilding AI agents to defend against AI attacks.',home:'Opening home...',hall:'Opening Hall of Fame...',threatlark:'Opening Project ThreatLark...'};
-cmd.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=cmd.value.trim().toLowerCase();cmd.value='';
+const files=['about.txt','hall-of-fame/','publications/','speaking/','threatlark/','experience.log','profile.jpg','contact.txt','404.html'];
+function run(raw){
+ const parts=raw.trim().split(/\s+/),v=(parts[0]||'').toLowerCase(),arg=parts.slice(1).join(' ');
+ const map={help:'help  whoami  ls  pwd  cd <dir>  cat <file>  echo <text>\nuname -a  ifconfig  ip a  date  history  clear\nhome  hall  threatlark  exit',
+ whoami:'Suleman Malik - Security Researcher | Public Speaker | Author\nBuilding AI agents to defend against AI attacks.',
+ pwd:'/home/samhax',date:new Date().toString(),
+ 'uname':'Linux SamHax-UK 6.8.0-45-generic #45-Ubuntu SMP x86_64 GNU/Linux',
+ ifconfig:'eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n        inet 192.168.1.42  netmask 255.255.255.0  broadcast 192.168.1.255\n        inet6 fe80::42c3:9aff:fe12:3456  prefixlen 64  scopeid 0x20<link>\n        ether 02:42:c3:9a:12:34  txqueuelen 1000  (Ethernet)\n        RX packets 184203  bytes 214748364 (214.7 MB)\n        TX packets 129847  bytes 98451200 (98.4 MB)\n\nlo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536\n        inet 127.0.0.1  netmask 255.0.0.0\n        loop  txqueuelen 1000  (Local Loopback)',
+ 'ip':'1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP\n    inet 192.168.1.42/24 brd 192.168.1.255 scope global dynamic eth0',
+ home:'Opening home...',hall:'Opening Hall of Fame...',threatlark:'Opening Project ThreatLark...',exit:'logout\nThere is no escape from the Hall of Fame. Type home.'};
+ if(v==='echo')return arg;
+ if(v==='ls')return arg==='-la'||arg==='-l'?'drwxr-xr-x  2 samhax samhax 4096 Jan  1 02:29 .\ndrwxr-xr-x 18 root   root   4096 Jan  1 02:29 ..\n'+files.map(f=>'-rw-r--r--  1 samhax samhax  1337 Jan  1 02:29 '+f).join('\n'):files.join('  ');
+ if(v==='cd')return arg?'/home/samhax/'+arg.replace(/^\//,''):' /home/samhax';
+ if(v==='cat'){const c={'about.txt':'Security research is his trade. Developing the tools that fix what research finds is his craft.','contact.txt':'LinkedIn: linkedin.com/in/sulemanmalik03\nHackerOne: hackerone.com/samhax\nGitHub: github.com/samhaxr','experience.log':'Dec 2026 - Present  Creator & Security Researcher - ThreatLark\n2023                Senior Security Analyst - United Kingdom'};return c[arg]||'cat: '+arg+': No such file or directory'}
+ if(v==='uname')return map.uname;
+ if(v==='sudo')return 'samhax is not in the sudoers file. This incident will be reported.';
+ if(v==='history')return hist.map((h,i)=>'  '+(i+1)+'  '+h).join('\n')||'';
+ return map[v]||('bash: '+v+': command not found. Type help.');
+}
+let hist=[];
+cmd.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const raw=cmd.value.trim();cmd.value='';if(!raw)return;hist.push(raw);
+const v=raw.split(/\s+/)[0].toLowerCase();
 if(v==='clear'){out.textContent='';return}
-out.textContent='SamHax@UK:~$ '+v+'\n'+(replies[v]||'Command not found. Type help.');
+out.textContent='SamHax@UK:~$ '+raw+'\n'+run(raw);
 if(v==='home')setTimeout(()=>location.href='/',500);
 if(v==='hall')setTimeout(()=>location.href='/#halloffame',500);
 if(v==='threatlark')setTimeout(()=>location.href='https://threatlark.com',500);});
